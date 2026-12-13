@@ -1,0 +1,17 @@
+{
+  "policyName": "CA001-Require-MFA-And-Compliant-Device-Admins",
+  "state": "enabled",
+  "conditions": {
+    "users": { "includeRoles": ["Global Administrator", "Privileged Role Administrator", "Contributor"] },
+    "applications": { "includeApplications": ["All"] }
+  },
+  "grantControls": {
+    "operator": "AND",
+    "builtInControls": ["mfa", "compliantDevice"]
+  },
+  "pimRequirement": {
+    "maxActivationDurationHours": 4,
+    "requireJustification": true,
+    "requireApproval": true
+  }
+}
